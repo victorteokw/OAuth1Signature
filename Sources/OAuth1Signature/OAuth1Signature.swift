@@ -14,6 +14,7 @@ public func signature(
     accessToken: String?,
     tokenSecret: String?,
     privateKey: String?,
+    callbackURL: String?,
     timestamp: String?,
     version: String?,
     realm: String?,
