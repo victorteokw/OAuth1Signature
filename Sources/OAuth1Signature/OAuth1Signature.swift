@@ -5,7 +5,7 @@
 //  Created by Victor Teo on 2026/12/6.
 //
 
-func signature(
+public func signature(
     algorithm: Algorithm,
     method: String,
     url: String,
