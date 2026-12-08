@@ -9,7 +9,6 @@ import Foundation
 
 extension Data {
     var signatureEncodedString: String {
-        base64EncodedString()
-        //map { String(format: "%02hhx", $0) }.joined()
+        base64EncodedString().rfc3986Encoded
     }
 }
