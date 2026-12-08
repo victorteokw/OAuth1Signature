@@ -22,8 +22,8 @@ public func authorizationHeader(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
-) -> String {
-    "OAuth " + queryParameters(
+) throws -> String {
+    "OAuth " + (try queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
@@ -42,5 +42,5 @@ public func authorizationHeader(
         addEmptyParametersToSignature: addEmptyParametersToSignature)
             .sorted { $0.0 < $1.0 }
             .map { $0.0 + "=\"" + $0.1 + "\"" }
-            .joined(separator: "&")
+            .joined(separator: "&"))
 }

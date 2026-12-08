@@ -24,8 +24,8 @@ public func queryParameters(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
-) -> [String: String] {
-    queryParameters(
+) throws -> [String: String] {
+    try queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
@@ -63,7 +63,7 @@ func queryParameters(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
     includesSignature: Bool,
-) -> [String: String] {
+) throws -> [String: String] {
     var dictionary = [
         "oauth_callback": callbackURL ?? "",
         "oauth_consumer_key": consumerKey,
@@ -82,7 +82,7 @@ func queryParameters(
         dictionary[key] = value
     }
     if includesSignature {
-        dictionary["oauth_signature"] = signature(
+        dictionary["oauth_signature"] = try signature(
             algorithm: algorithm,
             method: method,
             url: url,
