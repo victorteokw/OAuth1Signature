@@ -12,11 +12,10 @@ import Testing
         callbackURL: "callback_url",
         timestamp: "timestamp",
         version: "1.0",
-        realm: "realm",
+        realm: "realm5555",
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false)
-    print("see signature \(signature)")
     #expect("Gev+avoeC6khqDnEHG8ng3eJ/Nk=" == signature)
     // Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D
 }

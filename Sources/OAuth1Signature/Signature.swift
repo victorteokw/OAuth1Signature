@@ -82,7 +82,7 @@ func encryptedSignature(
         .sorted { $0.0 < $1.0 }
         .map { $0.0 + "=" + $0.1 }
         .joined(separator: "&")
-    let signatureUnsigned = ([method, url.queryAndHashStripped, signString] as [any StringProtocol])
+    let signatureUnsigned = ([method, url.urlForSignature, signString] as [any StringProtocol])
         .map { $0.rfc3986Encoded }
         .joined(separator: "&")
     switch algorithm {

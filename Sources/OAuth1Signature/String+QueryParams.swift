@@ -5,7 +5,18 @@
 //  Created by Victor Teo on 2026/12/7.
 //
 
+import Foundation
+
 extension String {
+
+    var urlForSignature: String {
+        let string = String(queryAndHashStripped)
+        if let url = URL(string: string), url.relativePath.isEmpty {
+            return string + "/"
+        } else {
+            return string
+        }
+    }
 
     var queryAndHashStripped: String.SubSequence {
         if let index = firstIndex(of: "?") {
