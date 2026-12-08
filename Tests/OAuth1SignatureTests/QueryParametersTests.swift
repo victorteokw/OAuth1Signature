@@ -22,7 +22,6 @@ import Testing
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false)
-    print("see signature \(queryParams)")
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",
