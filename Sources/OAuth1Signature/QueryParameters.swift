@@ -75,6 +75,12 @@ func queryParameters(
         "oauth_version": version ?? "1.0",
         "realm": realm ?? "",
     ]
+    for (key, value) in url.uniqueQueryParameters(includesEmpty: addEmptyParametersToSignature) {
+        dictionary[key] = value
+    }
+    for (key, value) in queryParams {
+        dictionary[key] = value
+    }
     if includesSignature {
         dictionary["oauth_signature"] = signature(
             algorithm: algorithm,
