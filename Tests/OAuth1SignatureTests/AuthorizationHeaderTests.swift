@@ -27,5 +27,4 @@ import Testing
     #expect("""
 OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
-    // Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D
 }
