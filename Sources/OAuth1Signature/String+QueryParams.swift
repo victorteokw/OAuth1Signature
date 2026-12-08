@@ -39,4 +39,14 @@ extension String {
             return []
         }
     }
+
+    func uniqueQueryParameters(includesEmpty: Bool) -> [String: String] {
+        var dictionary = [String: String]()
+        queryParams.forEach { queryParam in
+            if includesEmpty || !queryParam.1.isEmpty {
+                dictionary[queryParam.0] = queryParam.1
+            }
+        }
+        return dictionary
+    }
 }

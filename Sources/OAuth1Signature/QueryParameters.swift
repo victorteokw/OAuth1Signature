@@ -11,7 +11,7 @@ public func queryParameters(
     algorithm: Algorithm,
     method: String,
     url: String,
-    queryParams: [(String, String)],
+    queryParams: [String: String],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -24,8 +24,8 @@ public func queryParameters(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
-) -> [(String, String)] {
-    queryParametersWithEmptyValues(
+) -> [String: String] {
+    queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
@@ -41,15 +41,15 @@ public func queryParameters(
         realm: realm,
         nonce: nonce,
         verifier: verifier,
-        addEmptyParametersToSignature: addEmptyParametersToSignature)
-            .filter { !$0.1.isEmpty }
+        addEmptyParametersToSignature: addEmptyParametersToSignature,
+        includesSignature: true)
 }
 
-fileprivate func queryParametersWithEmptyValues(
+func queryParameters(
     algorithm: Algorithm,
     method: String,
     url: String,
-    queryParams: [(String, String)],
+    queryParams: [String: String],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -62,12 +62,21 @@ fileprivate func queryParametersWithEmptyValues(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
-) -> [(String, String)] {
-    [
-        ("oauth_callback", callbackURL ?? ""),
-        ("oauth_consumer_key", consumerKey),
-        ("oauth_nonce", nonce ?? UUID().uuidString),
-        ("oauth_signature", signature(
+    includesSignature: Bool,
+) -> [String: String] {
+    var dictionary = [
+        "oauth_callback": callbackURL ?? "",
+        "oauth_consumer_key": consumerKey,
+        "oauth_nonce": nonce ?? UUID().uuidString,
+        "oauth_signature_method": algorithm.queryValue,
+        "oauth_timestamp": timestamp ?? String(Int(Date().timeIntervalSince1970)),
+        "oauth_token": accessToken ?? "",
+        "oauth_verifier": verifier ?? "",
+        "oauth_version": version ?? "1.0",
+        "realm": realm ?? "",
+    ]
+    if includesSignature {
+        dictionary["oauth_signature"] = signature(
             algorithm: algorithm,
             method: method,
             url: url,
@@ -83,12 +92,10 @@ fileprivate func queryParametersWithEmptyValues(
             realm: realm,
             nonce: nonce,
             verifier: verifier,
-            addEmptyParametersToSignature: addEmptyParametersToSignature)),
-        ("oauth_signature_method", algorithm.queryValue),
-        ("oauth_timestamp", timestamp ?? String(Int(Date().timeIntervalSince1970))),
-        ("oauth_token", accessToken ?? ""),
-        ("oauth_verifier", verifier ?? ""),
-        ("oauth_version", version ?? "1.0"),
-        ("realm", realm ?? ""),
-    ]
+            addEmptyParametersToSignature: addEmptyParametersToSignature)
+    }
+    if !addEmptyParametersToSignature {
+        dictionary = dictionary.filter { !$0.value.isEmpty }
+    }
+    return dictionary
 }

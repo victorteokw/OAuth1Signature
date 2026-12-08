@@ -9,7 +9,7 @@ public func authorizationHeader(
     algorithm: Algorithm,
     method: String,
     url: String,
-    queryParams: [(String, String)],
+    queryParams: [String: String],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
