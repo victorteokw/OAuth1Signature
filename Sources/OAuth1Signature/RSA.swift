@@ -8,22 +8,14 @@
 import Foundation
 import Security
 
-func rsa(message: String, privateKey: String, algorithm: Algorithm) throws -> String {
+func rsa(message: String, privateKey: String, algorithm: SHA) throws -> String {
     let rsaPrivateKey = try rsaPrivateKeyFromString(pem: privateKey)
     let secKeyAlgorithm = switch algorithm {
-    case .hmacSha1:
-        fallthrough
-    case .hmacSha256:
-        fallthrough
-    case .plainText:
-        fallthrough
-    case .hmacSha512:
-        throw OAuth1SignatureError.missingConsumerSecret
-    case .rsaSha1:
+    case .sha1:
         SecKeyAlgorithm.rsaSignatureMessagePKCS1v15SHA1
-    case .rsaSha256:
+    case .sha256:
         SecKeyAlgorithm.rsaSignatureMessagePKCS1v15SHA256
-    case .rsaSha512:
+    case .sha512:
         SecKeyAlgorithm.rsaSignatureMessagePKCS1v15SHA512
     }
     guard SecKeyIsAlgorithmSupported(rsaPrivateKey, .sign, secKeyAlgorithm) else {
@@ -40,7 +32,7 @@ func rsa(message: String, privateKey: String, algorithm: Algorithm) throws -> St
         let _ = error!.takeRetainedValue() as Error
         throw OAuth1SignatureError.invalidPrivateKey
     }
-    return (signature as Data).base64EncodedString()
+    return (signature as Data).signatureEncodedString
 }
 
 func rsaPrivateKeyFromString(pem: String) throws -> SecKey {

@@ -11,10 +11,7 @@ public func authorizationHeader(
     url: String,
     queryParams: [String: String],
     consumerKey: String,
-    consumerSecret: String?,
     accessToken: String?,
-    tokenSecret: String?,
-    privateKey: String?,
     callbackURL: String?,
     timestamp: String?,
     version: String?,
@@ -29,10 +26,7 @@ public func authorizationHeader(
         url: url,
         queryParams: queryParams,
         consumerKey: consumerKey,
-        consumerSecret: consumerSecret,
         accessToken: accessToken,
-        tokenSecret: tokenSecret,
-        privateKey: privateKey,
         callbackURL: callbackURL,
         timestamp: timestamp,
         version: version,
@@ -42,5 +36,5 @@ public func authorizationHeader(
         addEmptyParametersToSignature: addEmptyParametersToSignature)
             .sorted { $0.0 < $1.0 }
             .map { $0.0 + "=\"" + $0.1 + "\"" }
-            .joined(separator: "&"))
+            .joined(separator: ","))
 }
