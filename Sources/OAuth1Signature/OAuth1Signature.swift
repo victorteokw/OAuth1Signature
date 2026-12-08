@@ -9,6 +9,7 @@ public func signature(
     algorithm: Algorithm,
     method: String,
     url: String,
+    queryParams: [(String, String)],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -22,5 +23,13 @@ public func signature(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
 ) -> String {
+    let sign: String = ""
+    let signatureUnsigned = ([method, url.queryAndHashStripped, sign] as [any StringProtocol])
+        .map { $0.rfc3986Encoded }
+        .joined(separator: "&")
+    let signingKey = [consumerSecret ?? "", tokenSecret ?? ""]
+        .map { $0.rfc3986Encoded }
+        .joined(separator: "&")
+
     return ""
 }

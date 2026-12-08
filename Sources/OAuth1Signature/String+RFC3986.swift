@@ -12,11 +12,14 @@ fileprivate extension CharacterSet {
     static let rfc3986AllowedCharacters: CharacterSet = CharacterSet(charactersIn: .rfc3986AllowedCharacters)
 }
 
-extension String {
+fileprivate extension String {
 
-    fileprivate static let rfc3986AllowedCharacters = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~"
+    static let rfc3986AllowedCharacters = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-._~"
+}
+
+extension StringProtocol {
 
     var rfc3986Encoded: String {
-        addingPercentEncoding(withAllowedCharacters: .rfc3986AllowedCharacters) ?? self
+        addingPercentEncoding(withAllowedCharacters: .rfc3986AllowedCharacters) ?? String(self)
     }
 }

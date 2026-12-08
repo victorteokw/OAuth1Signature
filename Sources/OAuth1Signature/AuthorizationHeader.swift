@@ -9,6 +9,7 @@ public func authorizationHeader(
     algorithm: Algorithm,
     method: String,
     url: String,
+    queryParams: [(String, String)],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -22,10 +23,11 @@ public func authorizationHeader(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
 ) -> String {
-    "OAuth " + queryParams(
+    "OAuth " + queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
+        queryParams: queryParams,
         consumerKey: consumerKey,
         consumerSecret: consumerSecret,
         accessToken: accessToken,

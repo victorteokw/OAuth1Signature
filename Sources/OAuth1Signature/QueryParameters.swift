@@ -1,5 +1,5 @@
 //
-//  QueryParams.swift
+//  QueryParameters.swift
 //  OAuth1Signature
 //
 //  Created by Victor Teo on 2026/12/7.
@@ -7,10 +7,11 @@
 
 import Foundation
 
-public func queryParams(
+public func queryParameters(
     algorithm: Algorithm,
     method: String,
     url: String,
+    queryParams: [(String, String)],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -24,10 +25,11 @@ public func queryParams(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
 ) -> [(String, String)] {
-    queryParamsWithEmptyValues(
+    queryParametersWithEmptyValues(
         algorithm: algorithm,
         method: method,
         url: url,
+        queryParams: queryParams,
         consumerKey: consumerKey,
         consumerSecret: consumerSecret,
         accessToken: accessToken,
@@ -43,10 +45,11 @@ public func queryParams(
             .filter { !$0.1.isEmpty }
 }
 
-fileprivate func queryParamsWithEmptyValues(
+fileprivate func queryParametersWithEmptyValues(
     algorithm: Algorithm,
     method: String,
     url: String,
+    queryParams: [(String, String)],
     consumerKey: String,
     consumerSecret: String?,
     accessToken: String?,
@@ -68,11 +71,13 @@ fileprivate func queryParamsWithEmptyValues(
             algorithm: algorithm,
             method: method,
             url: url,
+            queryParams: queryParams,
             consumerKey: consumerKey,
             consumerSecret: consumerSecret,
             accessToken: accessToken,
             tokenSecret: tokenSecret,
             privateKey: privateKey,
+            callbackURL: callbackURL,
             timestamp: timestamp,
             version: version,
             realm: realm,
