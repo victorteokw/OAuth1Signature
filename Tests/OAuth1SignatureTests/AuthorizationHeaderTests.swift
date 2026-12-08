@@ -8,22 +8,24 @@
 import Testing
 @testable import OAuth1Signature
 
-//@Test func calculatesAuthorizationHeaderWithHMACSha1() async throws {
-//    let header = try authorizationHeader(
-//        algorithm: .hmacSha1(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
-//        method: "GET",
-//        url: "https://www.baidu.com",
-//        queryParams: [:],
-//        consumerKey: "consumer_key",
-//        accessToken: "access_token",
-//        callbackURL: "callback_url",
-//        timestamp: "timestamp",
-//        version: "1.0",
-//        realm: "realm",
-//        nonce: "nonce",
-//        verifier: "verifier",
-//        addEmptyParametersToSignature: false)
-//    print("see signature \(header)")
-//    #expect("Gev+avoeC6khqDnEHG8ng3eJ/Nk=" == header)
-//    // Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D
-//}
+@Test func calculatesAuthorizationHeaderWithHMACSha1() async throws {
+    let header = try authorizationHeader(
+        algorithm: .hmacSha1(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
+        method: "GET",
+        url: "https://www.baidu.com",
+        queryParams: [:],
+        consumerKey: "consumer_key",
+        accessToken: "access_token",
+        callbackURL: "callback_url",
+        timestamp: "timestamp",
+        version: "1.0",
+        realm: "realm",
+        nonce: "nonce",
+        verifier: "verifier",
+        addEmptyParametersToSignature: false)
+    print("see signature \(header)")
+    #expect("""
+OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
+""" == header)
+    // Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D
+}

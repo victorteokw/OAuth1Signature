@@ -12,7 +12,6 @@ import Testing
         callbackURL: "callback_url",
         timestamp: "timestamp",
         version: "1.0",
-        realm: "realm5555",
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false)
@@ -30,7 +29,6 @@ import Testing
         callbackURL: "callback_url",
         timestamp: "timestamp",
         version: "1.0",
-        realm: "realm5555",
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false)

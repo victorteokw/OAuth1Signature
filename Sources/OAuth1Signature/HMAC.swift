@@ -9,7 +9,6 @@ import CryptoKit
 import Foundation
 
 func hmac(message: String, secretKey: String, algorithm: SHA) -> String {
-    print("see message \(message) secret key \(secretKey)")
     let messageData = Data(message.utf8)
     let keyData = Data(secretKey.utf8)
     let key = SymmetricKey(data: keyData)

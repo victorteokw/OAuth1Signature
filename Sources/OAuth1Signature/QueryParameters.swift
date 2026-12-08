@@ -17,7 +17,6 @@ public func queryParameters(
     callbackURL: String?,
     timestamp: String?,
     version: String?,
-    realm: String?,
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
@@ -32,7 +31,6 @@ public func queryParameters(
         callbackURL: callbackURL,
         timestamp: timestamp,
         version: version,
-        realm: realm,
         nonce: nonce,
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
@@ -49,7 +47,6 @@ func queryParameters(
     callbackURL: String?,
     timestamp: String?,
     version: String?,
-    realm: String?,
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
@@ -72,7 +69,6 @@ func queryParameters(
         dictionary[key] = value
     }
     if includesSignature {
-        dictionary["realm"] = realm ?? ""
         dictionary["oauth_signature"] = try signature(
             algorithm: algorithm,
             method: method,
@@ -83,7 +79,6 @@ func queryParameters(
             callbackURL: callbackURL,
             timestamp: timestamp,
             version: version,
-            realm: realm,
             nonce: nonce,
             verifier: verifier,
             addEmptyParametersToSignature: addEmptyParametersToSignature)

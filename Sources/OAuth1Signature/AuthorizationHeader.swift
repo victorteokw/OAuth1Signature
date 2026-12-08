@@ -20,7 +20,7 @@ public func authorizationHeader(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
 ) throws -> String {
-    "OAuth " + (try queryParameters(
+    let queries = try queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
@@ -30,11 +30,15 @@ public func authorizationHeader(
         callbackURL: callbackURL,
         timestamp: timestamp,
         version: version,
-        realm: realm,
         nonce: nonce,
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature)
-            .sorted { $0.0 < $1.0 }
-            .map { $0.0 + "=\"" + $0.1 + "\"" }
-            .joined(separator: ","))
+    var realmString = ""
+    if let realm, !realm.isEmpty {
+        realmString = "realm=\"\(realm)\","
+    }
+    return "OAuth \(realmString)" + queries
+        .sorted { $0.0 < $1.0 }
+        .map { $0.0 + "=\"" + $0.1 + "\"" }
+        .joined(separator: ",")
 }
