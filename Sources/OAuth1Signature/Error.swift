@@ -8,4 +8,6 @@
 enum OAuth1SignatureError: Error {
     case missingConsumerSecret
     case missingPrivateKey
+    case invalidPrivateKey
+    case algorithmNotSupported
 }
