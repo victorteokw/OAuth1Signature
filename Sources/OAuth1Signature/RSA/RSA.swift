@@ -23,6 +23,7 @@ func rsa(message: String, privateKey: String, algorithm: SHA) throws -> String {
     }
     var error: Unmanaged<CFError>?
     let messageData = Data(message.utf8)
+
     guard let signature = SecKeyCreateSignature(
         rsaPrivateKey,
         secKeyAlgorithm,
@@ -43,9 +44,10 @@ func rsaPrivateKeyFromString(pem: String) throws -> SecKey {
             .replacingOccurrences(of: "-----END RSA PRIVATE KEY-----", with: "")
             .replacingOccurrences(of: "\\s", with: "",
                                   options: .regularExpression)
-    guard let keyData = Data(base64Encoded: keyString) else {
+    guard let pemData = Data(base64Encoded: keyString) else {
         throw OAuth1SignatureError.invalidPrivateKey
     }
+    let keyData = try stripKeyHeader(keyData: pemData)
     let attributes: [String: Any] = [
         kSecAttrKeyType as String: kSecAttrKeyTypeRSA,
         kSecAttrKeyClass as String: kSecAttrKeyClassPrivate
@@ -56,7 +58,7 @@ func rsaPrivateKeyFromString(pem: String) throws -> SecKey {
         attributes as CFDictionary,
         &error
     ) else {
-        let _ = error!.takeRetainedValue() as Error
+        let error = error!.takeRetainedValue() as Error
         throw OAuth1SignatureError.invalidPrivateKey
     }
     return key
