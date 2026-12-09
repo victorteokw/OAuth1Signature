@@ -49,7 +49,5 @@ import Testing
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false)
-    #expect("""
-F8AZkslPkcJ2Tx065M596LicUCc7jAehlfog4rcYpJgUSR3uL0DEk%2BziX4Rm8e7ErDOf1m6rY9miOosv2Rkwu8SOIfHxXIFTI7i6o%2BnWb4MNom0XTJMOtSzC9hmysPnpBKqvrMHQf74C7JdmAa%2BIj2k24PAap%2BoBbpB9X0FVwv0HimtlKf9I0R1qCK%2FChke2%2BeEVadH3dXXCHTTluDt2KVxMr8KAnF7hEOd6vSAx1SRgWam94oK%2F3qhHWPMhoP9%2BMZr7Eg0adolzC0fwjq1paJbIwXBtF%2FJqYR7bQuDgo2Cc%2BdNnydACVqlFalcSYpmh7YJYEny5UI47eusuI8w44g%3D%3D
-""" == signature)
+    #expect(rsaSignature == signature)
 }

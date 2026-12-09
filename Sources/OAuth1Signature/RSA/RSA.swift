@@ -58,7 +58,7 @@ func rsaPrivateKeyFromString(pem: String) throws -> SecKey {
         attributes as CFDictionary,
         &error
     ) else {
-        let error = error!.takeRetainedValue() as Error
+        let _ = error!.takeRetainedValue() as Error
         throw OAuth1SignatureError.invalidPrivateKey
     }
     return key

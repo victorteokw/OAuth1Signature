@@ -34,3 +34,57 @@ import Testing
         "oauth_verifier": "verifier"
     ] == queryParams)
 }
+
+@Test func calculatesQueryParamsWithPlainText() async throws {
+    let queryParams = try queryParameters(
+        algorithm: .plainText(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
+        method: "GET",
+        url: "https://www.baidu.com",
+        queryParams: [:],
+        consumerKey: "consumer_key",
+        accessToken: "access_token",
+        callbackURL: "callback_url",
+        timestamp: "timestamp",
+        version: "1.0",
+        nonce: "nonce",
+        verifier: "verifier",
+        addEmptyParametersToSignature: false)
+    #expect([
+        "oauth_version": "1.0",
+        "oauth_nonce": "nonce",
+        "oauth_consumer_key": "consumer_key",
+        "oauth_signature": "consumer_secret&token_secret",
+        "oauth_callback": "callback_url",
+        "oauth_signature_method": "PLAINTEXT",
+        "oauth_timestamp": "timestamp",
+        "oauth_token": "access_token",
+        "oauth_verifier": "verifier"
+    ] == queryParams)
+}
+
+@Test func calculatesQueryParamsWithRSASha1() async throws {
+    let queryParams = try queryParameters(
+        algorithm: .rsaSha1(privateKey: rsaKey),
+        method: "GET",
+        url: "https://www.baidu.com",
+        queryParams: [:],
+        consumerKey: "consumer_key",
+        accessToken: "access_token",
+        callbackURL: "callback_url",
+        timestamp: "timestamp",
+        version: "1.0",
+        nonce: "nonce",
+        verifier: "verifier",
+        addEmptyParametersToSignature: false)
+    #expect([
+        "oauth_version": "1.0",
+        "oauth_nonce": "nonce",
+        "oauth_consumer_key": "consumer_key",
+        "oauth_signature": rsaSignature,
+        "oauth_callback": "callback_url",
+        "oauth_signature_method": "RSA-SHA1",
+        "oauth_timestamp": "timestamp",
+        "oauth_token": "access_token",
+        "oauth_verifier": "verifier"
+    ] == queryParams)
+}
