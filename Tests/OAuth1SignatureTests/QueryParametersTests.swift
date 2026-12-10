@@ -21,7 +21,8 @@ import Testing
         version: "1.0",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",
@@ -48,7 +49,8 @@ import Testing
         version: "1.0",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",
@@ -75,7 +77,8 @@ import Testing
         version: "1.0",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",

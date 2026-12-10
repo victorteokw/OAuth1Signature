@@ -20,6 +20,7 @@ func signature(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
+    includesBodyHash: IncludesBodyHash
 ) throws -> String {
     switch algorithm {
     case .plainText(let consumerSecret, let tokenSecret):
@@ -37,7 +38,8 @@ func signature(
             version: version,
             nonce: nonce,
             verifier: verifier,
-            addEmptyParametersToSignature: addEmptyParametersToSignature)
+            addEmptyParametersToSignature: addEmptyParametersToSignature,
+            includesBodyHash: includesBodyHash)
     }
 }
 
@@ -58,6 +60,7 @@ func encryptedSignature(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
+    includesBodyHash: IncludesBodyHash,
 ) throws -> String {
     let queries = try queryParameters(
         algorithm: algorithm,
@@ -72,6 +75,7 @@ func encryptedSignature(
         nonce: nonce,
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
+        includesBodyHash: includesBodyHash,
         includesSignature: false)
     let signString: String = queries
         .compactMap { ($0.key, $0.value) }

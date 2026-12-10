@@ -19,6 +19,7 @@ public func authorizationHeader(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
+    includesBodyHash: IncludesBodyHash,
 ) throws -> String {
     let queries = try queryParameters(
         algorithm: algorithm,
@@ -32,7 +33,8 @@ public func authorizationHeader(
         version: version,
         nonce: nonce,
         verifier: verifier,
-        addEmptyParametersToSignature: addEmptyParametersToSignature)
+        addEmptyParametersToSignature: addEmptyParametersToSignature,
+        includesBodyHash: includesBodyHash)
     var realmString = ""
     if let realm, !realm.isEmpty {
         realmString = "realm=\"\(realm)\","

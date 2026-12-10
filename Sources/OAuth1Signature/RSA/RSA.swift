@@ -9,6 +9,11 @@ import Foundation
 import Security
 
 func rsa(message: String, privateKey: String, algorithm: SHA) throws -> String {
+    let messageData = Data(message.utf8)
+    return try rsa(message: messageData, privateKey: privateKey, algorithm: algorithm)
+}
+
+func rsa(message: Data, privateKey: String, algorithm: SHA) throws -> String {
     let rsaPrivateKey = try rsaPrivateKeyFromString(pem: privateKey)
     let secKeyAlgorithm = switch algorithm {
     case .sha1:
@@ -22,12 +27,11 @@ func rsa(message: String, privateKey: String, algorithm: SHA) throws -> String {
         throw OAuth1SignatureError.algorithmNotSupported
     }
     var error: Unmanaged<CFError>?
-    let messageData = Data(message.utf8)
 
     guard let signature = SecKeyCreateSignature(
         rsaPrivateKey,
         secKeyAlgorithm,
-        messageData as CFData,
+        message as CFData,
         &error
     ) else {
         let _ = error!.takeRetainedValue() as Error

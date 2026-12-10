@@ -20,6 +20,7 @@ public func queryParameters(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
+    includesBodyHash: IncludesBodyHash,
 ) throws -> [String: String] {
     try queryParameters(
         algorithm: algorithm,
@@ -34,6 +35,7 @@ public func queryParameters(
         nonce: nonce,
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
+        includesBodyHash: includesBodyHash,
         includesSignature: true)
 }
 
@@ -50,6 +52,7 @@ func queryParameters(
     nonce: String?,
     verifier: String?,
     addEmptyParametersToSignature: Bool,
+    includesBodyHash: IncludesBodyHash,
     includesSignature: Bool,
 ) throws -> [String: String] {
     var dictionary = [
@@ -68,6 +71,24 @@ func queryParameters(
     for (key, value) in queryParams {
         dictionary[key] = value
     }
+    if case let .yes(data) = includesBodyHash {
+        dictionary["oauth_body_hash"] = switch algorithm {
+        case .hmacSha1(_, _):
+            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha1)
+        case .hmacSha256(_, _):
+            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha256)
+        case .hmacSha512(_, _):
+            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha512)
+        case .rsaSha1(let privateKey):
+            hmac(message: data, secretKey: privateKey, algorithm: .sha1)
+        case .rsaSha256(let privateKey):
+            hmac(message: data, secretKey: privateKey, algorithm: .sha256)
+        case .rsaSha512(let privateKey):
+            hmac(message: data, secretKey: privateKey, algorithm: .sha512)
+        case .plainText(_, _):
+            ""
+        }
+    }
     if includesSignature {
         dictionary["oauth_signature"] = try signature(
             algorithm: algorithm,
@@ -81,7 +102,8 @@ func queryParameters(
             version: version,
             nonce: nonce,
             verifier: verifier,
-            addEmptyParametersToSignature: addEmptyParametersToSignature)
+            addEmptyParametersToSignature: addEmptyParametersToSignature,
+            includesBodyHash: includesBodyHash)
     }
     if !addEmptyParametersToSignature {
         dictionary = dictionary.filter { !$0.value.isEmpty }

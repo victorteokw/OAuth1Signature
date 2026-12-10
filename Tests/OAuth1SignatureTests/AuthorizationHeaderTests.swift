@@ -22,7 +22,8 @@ import Testing
         realm: "realm",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect("""
 OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
@@ -42,7 +43,8 @@ OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_k
         realm: "realm",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect("""
 OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="consumer_secret&token_secret",oauth_signature_method="PLAINTEXT",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
@@ -62,7 +64,8 @@ OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_k
         realm: "realm",
         nonce: "nonce",
         verifier: "verifier",
-        addEmptyParametersToSignature: false)
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
     #expect("""
 OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="\(rsaSignature)",oauth_signature_method="RSA-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
