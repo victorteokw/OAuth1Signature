@@ -74,21 +74,22 @@ func queryParameters(
     if case let .yes(data) = includesBodyHash {
         dictionary["oauth_body_hash"] = switch algorithm {
         case .hmacSha1(_, _):
-            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha1)
+            bodyHash(algorithm: .sha1, data: data)
         case .hmacSha256(_, _):
-            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha256)
+            bodyHash(algorithm: .sha256, data: data)
         case .hmacSha512(_, _):
-            hmac(message: data, secretKey: algorithm.hmacSigningKey, algorithm: .sha512)
+            bodyHash(algorithm: .sha512, data: data)
         case .rsaSha1(let privateKey):
-            hmac(message: data, secretKey: privateKey, algorithm: .sha1)
+            bodyHash(algorithm: .sha1, data: data)
         case .rsaSha256(let privateKey):
-            hmac(message: data, secretKey: privateKey, algorithm: .sha256)
+            bodyHash(algorithm: .sha256, data: data)
         case .rsaSha512(let privateKey):
-            hmac(message: data, secretKey: privateKey, algorithm: .sha512)
+            bodyHash(algorithm: .sha512, data: data)
         case .plainText(_, _):
             ""
         }
     }
+    print("see body hash \(dictionary["oauth_body_hash"])")
     if includesSignature {
         dictionary["oauth_signature"] = try signature(
             algorithm: algorithm,

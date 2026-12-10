@@ -1,4 +1,5 @@
 import Testing
+import Foundation
 @testable import OAuth1Signature
 
 @Test func calculatesSignatureWithPlainText() async throws {
@@ -107,4 +108,22 @@ import Testing
         addEmptyParametersToSignature: true,
         includesBodyHash: .no)
     #expect("egjIVCyiu3Ek5DB3GHbdIB%2Ftz8CkZL%2F266Oo4JbvJAA%3D" == signature)
+}
+
+@Test func calculatesSignatureWithHMACSha1WithBodyHashIncluded() async throws {
+    let signature = try signature(
+        algorithm: .hmacSha1(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
+        method: "GET",
+        url: "https://www.baidu.com",
+        queryParams: [:],
+        consumerKey: "consumer_key",
+        accessToken: "access_token",
+        callbackURL: "callback_url",
+        timestamp: "timestamp",
+        version: "1.0",
+        nonce: "nonce",
+        verifier: "verifier",
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .yes(body: Data("{}".utf8)))
+    #expect("9mrqj%2F63ERBhBIL5%2FSwVjFLjLsU%3D" == signature)
 }
