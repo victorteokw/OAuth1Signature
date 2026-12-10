@@ -62,7 +62,7 @@ func encryptedSignature(
     addEmptyParametersToSignature: Bool,
     includesBodyHash: IncludesBodyHash,
 ) throws -> String {
-    var queries = try queryParameters(
+    let queries = try queryParameters(
         algorithm: algorithm,
         method: method,
         url: url,
@@ -77,9 +77,7 @@ func encryptedSignature(
         addEmptyParametersToSignature: addEmptyParametersToSignature,
         includesBodyHash: includesBodyHash,
         includesSignature: false)
-    if let bodyHash = queries["oauth_body_hash"] {
-        queries["oauth_body_hash"] = bodyHash.rfc3986Encoded
-    }
+        .mapValues { $0.rfc3986Encoded }
     let signString: String = queries
         .compactMap { ($0.key, $0.value) }
         .sorted { $0.0 < $1.0 }
