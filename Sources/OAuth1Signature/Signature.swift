@@ -76,8 +76,8 @@ func encryptedSignature(
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
         includesBodyHash: includesBodyHash,
-        includesSignature: false)
-        .mapValues { $0.rfc3986Encoded }
+        includesSignature: false,
+        withoutURLEncoding: false)
     let signString: String = queries
         .compactMap { ($0.key, $0.value) }
         .sorted { $0.0 < $1.0 }

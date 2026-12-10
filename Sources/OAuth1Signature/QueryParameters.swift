@@ -21,6 +21,7 @@ public func queryParameters(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
     includesBodyHash: IncludesBodyHash,
+    withoutURLEncoding: Bool = false
 ) throws -> [String: String] {
     try queryParameters(
         algorithm: algorithm,
@@ -36,7 +37,8 @@ public func queryParameters(
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
         includesBodyHash: includesBodyHash,
-        includesSignature: true)
+        includesSignature: true,
+        withoutURLEncoding: withoutURLEncoding)
 }
 
 func queryParameters(
@@ -54,6 +56,7 @@ func queryParameters(
     addEmptyParametersToSignature: Bool,
     includesBodyHash: IncludesBodyHash,
     includesSignature: Bool,
+    withoutURLEncoding: Bool,
 ) throws -> [String: String] {
     var dictionary = [
         "oauth_callback": callbackURL ?? "",
@@ -65,14 +68,17 @@ func queryParameters(
         "oauth_verifier": verifier ?? "",
         "oauth_version": version ?? "1.0",
     ]
+    if !withoutURLEncoding {
+        dictionary = dictionary.mapValues { $0.rfc3986Encoded }
+    }
     for (key, value) in url.uniqueQueryParameters(includesEmpty: addEmptyParametersToSignature) {
-        dictionary[key] = value
+        dictionary[key] = withoutURLEncoding ? value : value.rfc3986Encoded
     }
     for (key, value) in queryParams {
-        dictionary[key] = value
+        dictionary[key] = withoutURLEncoding ? value : value.rfc3986Encoded
     }
     if case let .yes(data) = includesBodyHash {
-        dictionary["oauth_body_hash"] = switch algorithm {
+        let bodyHash = switch algorithm {
         case .hmacSha1:
             bodyHash(algorithm: .sha1, data: data)
         case .hmacSha256:
@@ -88,9 +94,10 @@ func queryParameters(
         case .plainText(_, _):
             ""
         }
+        dictionary["oauth_body_hash"] = withoutURLEncoding ? bodyHash : bodyHash.rfc3986Encoded
     }
     if includesSignature {
-        dictionary["oauth_signature"] = try signature(
+        let signature = try signature(
             algorithm: algorithm,
             method: method,
             url: url,
@@ -104,6 +111,7 @@ func queryParameters(
             verifier: verifier,
             addEmptyParametersToSignature: addEmptyParametersToSignature,
             includesBodyHash: includesBodyHash)
+        dictionary["oauth_signature"] = signature
     }
     if !addEmptyParametersToSignature {
         dictionary = dictionary.filter { !$0.value.isEmpty }

@@ -20,6 +20,7 @@ public func authorizationHeader(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
     includesBodyHash: IncludesBodyHash,
+    urlEncodeParameters: Bool = false,
 ) throws -> String {
     let queries = try queryParameters(
         algorithm: algorithm,
@@ -34,10 +35,11 @@ public func authorizationHeader(
         nonce: nonce,
         verifier: verifier,
         addEmptyParametersToSignature: addEmptyParametersToSignature,
-        includesBodyHash: includesBodyHash)
+        includesBodyHash: includesBodyHash,
+        withoutURLEncoding: !urlEncodeParameters)
     var realmString = ""
     if let realm, !realm.isEmpty {
-        realmString = "realm=\"\(realm)\","
+        realmString = "realm=\"\(urlEncodeParameters ? realm.rfc3986Encoded : realm)\","
     }
     return "OAuth \(realmString)" + queries
         .sorted { $0.0 < $1.0 }

@@ -91,3 +91,31 @@ import Testing
         "oauth_verifier": "verifier"
     ] == queryParams)
 }
+
+@Test func calculatesQueryParamsWithSpecialCharacters() async throws {
+    let queryParams = try queryParameters(
+        algorithm: .hmacSha1(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
+        method: "GET",
+        url: "https://www.baidu.com",
+        queryParams: [:],
+        consumerKey: "consumer_key",
+        accessToken: "access_token",
+        callbackURL: "https://www.example.com",
+        timestamp: "timestamp",
+        version: "1.0",
+        nonce: "nonce",
+        verifier: "verifier",
+        addEmptyParametersToSignature: false,
+        includesBodyHash: .no)
+    #expect([
+        "oauth_version": "1.0",
+        "oauth_nonce": "nonce",
+        "oauth_consumer_key": "consumer_key",
+        "oauth_signature": "57zerEuHswMAYzDPHSrx29jO%2BMw%3D",
+        "oauth_callback": "https%3A%2F%2Fwww.example.com",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": "timestamp",
+        "oauth_token": "access_token",
+        "oauth_verifier": "verifier"
+    ] == queryParams)
+}
