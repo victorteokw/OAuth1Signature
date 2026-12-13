@@ -8,19 +8,19 @@
 import CryptoKit
 import Foundation
 
-func bodyHash(algorithm: SHA, data: Data) -> String {
+func bodyHash(algorithm: SHA, data: [any DataProtocol]) -> String {
     switch algorithm {
     case .sha1:
         var hash = Insecure.SHA1()
-        hash.update(data: data)
+        data.forEach { hash.update(data: $0) }
         return Data(hash.finalize()).base64EncodedString()
     case .sha256:
         var hash = SHA256()
-        hash.update(data: data)
+        data.forEach { hash.update(data: $0) }
         return Data(hash.finalize()).base64EncodedString()
     case .sha512:
         var hash = SHA512()
-        hash.update(data: data)
+        data.forEach { hash.update(data: $0) }
         return Data(hash.finalize()).base64EncodedString()
     }
 }
