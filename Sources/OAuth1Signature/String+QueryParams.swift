@@ -18,7 +18,7 @@ extension String {
         }
     }
 
-    var queryAndHashStripped: String.SubSequence {
+    public var queryAndHashStripped: String.SubSequence {
         if let index = firstIndex(of: "?") {
             self[..<index]
         } else if let index = firstIndex(of: "#") {
