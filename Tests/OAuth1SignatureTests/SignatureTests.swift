@@ -124,7 +124,7 @@ import Foundation
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false,
-        includesBodyHash: .yes(body: [Data("{}".utf8)]))
+        includesBodyHash: .yes(bodyHash: bodyHash(algorithm: .sha1, data: Data("{}".utf8))))
     #expect("9mrqj%2F63ERBhBIL5%2FSwVjFLjLsU%3D" == signature)
 }
 
@@ -142,6 +142,6 @@ import Foundation
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false,
-        includesBodyHash: .yes(body: [Data("{}".utf8)]))
+        includesBodyHash: .yes(bodyHash: bodyHash(algorithm: .sha1, data: Data("{}".utf8))))
     #expect("wHwlGLIVcEYRasmEaqmllUCcFBc%3D" == signature)
 }

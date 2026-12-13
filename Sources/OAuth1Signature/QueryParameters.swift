@@ -77,24 +77,8 @@ func queryParameters(
     for (key, value) in queryParams {
         dictionary[key] = withoutURLEncoding ? value : value.rfc3986Encoded
     }
-    if case let .yes(data) = includesBodyHash {
-        let bodyHash = switch algorithm {
-        case .hmacSha1:
-            bodyHash(algorithm: .sha1, data: data)
-        case .hmacSha256:
-            bodyHash(algorithm: .sha256, data: data)
-        case .hmacSha512:
-            bodyHash(algorithm: .sha512, data: data)
-        case .rsaSha1:
-            bodyHash(algorithm: .sha1, data: data)
-        case .rsaSha256:
-            bodyHash(algorithm: .sha256, data: data)
-        case .rsaSha512:
-            bodyHash(algorithm: .sha512, data: data)
-        case .plainText(_, _):
-            ""
-        }
-        dictionary["oauth_body_hash"] = withoutURLEncoding ? bodyHash : bodyHash.rfc3986Encoded
+    if case let .yes(hash) = includesBodyHash {
+        dictionary["oauth_body_hash"] = withoutURLEncoding ? hash : hash.rfc3986Encoded
     }
     if includesSignature {
         let signature = try signature(

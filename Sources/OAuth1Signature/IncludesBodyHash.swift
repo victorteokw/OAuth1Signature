@@ -9,5 +9,5 @@ import Foundation
 
 public enum IncludesBodyHash {
     case no
-    case yes(body: [any DataProtocol])
+    case yes(bodyHash: String)
 }

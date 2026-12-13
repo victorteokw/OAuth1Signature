@@ -5,6 +5,10 @@
 //  Created by Victor Teo on 2026/12/9.
 //
 
+import CryptoKit
+import Foundation
+@testable import OAuth1Signature
+
 let rsaKey = """
 -----BEGIN PRIVATE KEY-----
 MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCZiKjHFNoXQ0CO
@@ -39,3 +43,20 @@ iXZbtsHI6qDWAKF6c887MQ==
 let rsaSignature = """
 F8AZkslPkcJ2Tx065M596LicUCc7jAehlfog4rcYpJgUSR3uL0DEk%2BziX4Rm8e7ErDOf1m6rY9miOosv2Rkwu8SOIfHxXIFTI7i6o%2BnWb4MNom0XTJMOtSzC9hmysPnpBKqvrMHQf74C7JdmAa%2BIj2k24PAap%2BoBbpB9X0FVwv0HimtlKf9I0R1qCK%2FChke2%2BeEVadH3dXXCHTTluDt2KVxMr8KAnF7hEOd6vSAx1SRgWam94oK%2F3qhHWPMhoP9%2BMZr7Eg0adolzC0fwjq1paJbIwXBtF%2FJqYR7bQuDgo2Cc%2BdNnydACVqlFalcSYpmh7YJYEny5UI47eusuI8w44g%3D%3D
 """
+
+func bodyHash(algorithm: SHA, data: Data) -> String {
+    switch algorithm {
+    case .sha1:
+        var hash = Insecure.SHA1()
+        hash.update(data: data)
+        return Data(hash.finalize()).base64EncodedString()
+    case .sha256:
+        var hash = SHA256()
+        hash.update(data: data)
+        return Data(hash.finalize()).base64EncodedString()
+    case .sha512:
+        var hash = SHA512()
+        hash.update(data: data)
+        return Data(hash.finalize()).base64EncodedString()
+    }
+}
