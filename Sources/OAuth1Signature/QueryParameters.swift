@@ -21,7 +21,7 @@ public func queryParameters(
     verifier: String?,
     addEmptyParametersToSignature: Bool,
     includesBodyHash: IncludesBodyHash,
-    withoutURLEncoding: Bool = false
+    withoutURLEncoding: Bool = true
 ) throws -> [String: String] {
     try queryParameters(
         algorithm: algorithm,
