@@ -1,5 +1,5 @@
 //
-//  URLEncodedBody.swift
+//  QueryParameterString.swift
 //  OAuth1Signature
 //
 //  Created by Victor Teo on 2026/12/10.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-public func urlEncodedBody(
+public func queryParameterString(
     algorithm: Algorithm,
     method: String,
     url: String,

@@ -1,5 +1,5 @@
 //
-//  URLEncodedBodyTests.swift
+//  QueryParameterStringTests.swift
 //  OAuth1Signature
 //
 //  Created by Victor Teo on 2026/12/10.
@@ -8,8 +8,8 @@
 import Testing
 @testable import OAuth1Signature
 
-@Test func calculatesURLEncodedBodyWithHMACSha1() async throws {
-    let body = try urlEncodedBody(
+@Test func calculatesQueryParameterStringWithHMACSha1() async throws {
+    let body = try queryParameterString(
         algorithm: .hmacSha1(consumerSecret: "consumer_secret", tokenSecret: "token_secret"),
         method: "GET",
         url: "https://www.baidu.com",

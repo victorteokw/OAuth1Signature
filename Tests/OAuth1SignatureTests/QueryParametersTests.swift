@@ -50,7 +50,8 @@ import Testing
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false,
-        includesBodyHash: .no)
+        includesBodyHash: .no,
+        withoutURLEncoding: true)
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",
@@ -78,7 +79,8 @@ import Testing
         nonce: "nonce",
         verifier: "verifier",
         addEmptyParametersToSignature: false,
-        includesBodyHash: .no)
+        includesBodyHash: .no,
+        withoutURLEncoding: true)
     #expect([
         "oauth_version": "1.0",
         "oauth_nonce": "nonce",

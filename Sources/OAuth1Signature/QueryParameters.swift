@@ -95,7 +95,7 @@ func queryParameters(
             verifier: verifier,
             addEmptyParametersToSignature: addEmptyParametersToSignature,
             includesBodyHash: includesBodyHash)
-        dictionary["oauth_signature"] = signature
+        dictionary["oauth_signature"] = withoutURLEncoding ? signature : signature.rfc3986Encoded
     }
     if !addEmptyParametersToSignature {
         dictionary = dictionary.filter { !$0.value.isEmpty }

@@ -37,7 +37,7 @@ func rsa(message: Data, privateKey: String, algorithm: SHA) throws -> String {
         let _ = error!.takeRetainedValue() as Error
         throw OAuth1SignatureError.invalidPrivateKey
     }
-    return (signature as Data).signatureEncodedString
+    return (signature as Data).base64EncodedString()
 }
 
 func rsaPrivateKeyFromString(pem: String) throws -> SecKey {

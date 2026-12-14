@@ -18,10 +18,10 @@ func hmac(message: Data, secretKey: String, algorithm: SHA) -> String {
     let key = SymmetricKey(data: keyData)
     switch algorithm {
     case .sha1:
-        return Data(HMAC<Insecure.SHA1>.authenticationCode(for: message, using: key)).signatureEncodedString
+        return Data(HMAC<Insecure.SHA1>.authenticationCode(for: message, using: key)).base64EncodedString()
     case .sha256:
-        return Data(HMAC<SHA256>.authenticationCode(for: message, using: key)).signatureEncodedString
+        return Data(HMAC<SHA256>.authenticationCode(for: message, using: key)).base64EncodedString()
     case .sha512:
-        return Data(HMAC<SHA512>.authenticationCode(for: message, using: key)).signatureEncodedString
+        return Data(HMAC<SHA512>.authenticationCode(for: message, using: key)).base64EncodedString()
     }
 }

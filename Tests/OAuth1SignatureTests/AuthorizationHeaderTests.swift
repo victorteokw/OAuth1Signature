@@ -25,7 +25,7 @@ import Testing
         addEmptyParametersToSignature: false,
         includesBodyHash: .no)
     #expect("""
-OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="Gev%2BavoeC6khqDnEHG8ng3eJ%2FNk%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
+OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="Gev+avoeC6khqDnEHG8ng3eJ/Nk=",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
 }
 
@@ -88,7 +88,7 @@ OAuth realm="realm",oauth_callback="callback_url",oauth_consumer_key="consumer_k
         addEmptyParametersToSignature: false,
         includesBodyHash: .no)
     #expect("""
-OAuth realm="realm",oauth_callback="https://www.example.com",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="57zerEuHswMAYzDPHSrx29jO%2BMw%3D",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
+OAuth realm="realm",oauth_callback="https://www.example.com",oauth_consumer_key="consumer_key",oauth_nonce="nonce",oauth_signature="57zerEuHswMAYzDPHSrx29jO+Mw=",oauth_signature_method="HMAC-SHA1",oauth_timestamp="timestamp",oauth_token="access_token",oauth_verifier="verifier",oauth_version="1.0"
 """ == header)
 }
 
